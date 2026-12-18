@@ -4,208 +4,250 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IRMAA Calculator 2027 &amp; 2026: Medicare Part B &amp; D Surcharge Brackets</title>
-<meta name="claude:search" content="A Medicare IRMAA calculator with the 2027 and 2026 CMS brackets. Enter filing status and MAGI to see the Part B and Part D income surcharge, income headroom before the next bracket, and savings from dropping a bracket. Blue form and result card with a bracket ladder.">
+<meta name="claude:search" content="A Medicare IRMAA calculator with the 2027 and 2026 CMS brackets. Enter filing status and income to see the Part B and Part D surcharge, your headroom before the next bracket and what dropping a bracket saves. Styled like an annual report: a giant vermilion staircase of brackets with a marker at your income.">
 <meta name="description" content="Free IRMAA calculator with official 2027 and 2026 brackets. Enter your MAGI to see your Medicare Part B and Part D surcharge, how close you are to the next cliff, and how much income headroom you have.">
 <link rel="canonical" href="https://kubaflo.github.io/irmaa-calculator/">
 <meta property="og:title" content="IRMAA Calculator 2027 & 2026">
 <meta property="og:description" content="See your Medicare income surcharge and how far you are from the next IRMAA bracket.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f8fb;--card:#fff;--ink:#162032;--muted:#566173;--line:#dfe4ec;--acc:#1d4ed8;--acc2:#e0e9ff;--warn:#b91c1c;--warnbg:#fee2e2;--ok:#166534;--okbg:#dcfce7}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header,main,footer{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding-top:28px}
-h1{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.2;margin:0 0 6px}
-.lede{color:var(--muted);margin:0 0 24px;max-width:760px;font-size:1.05rem}
-.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-fieldset{border:0;padding:0;margin:0 0 18px}
-legend{font-weight:650;margin-bottom:10px;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-label{display:block;font-size:.92rem;color:var(--muted)}
-input,select{width:100%;margin-top:4px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff}
-input:focus,select:focus{outline:2px solid var(--acc);border-color:var(--acc)}
-.seg{display:flex;gap:6px;margin-top:4px}
-.seg label{flex:1;margin:0}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:block;text-align:center;padding:9px 6px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink);font-weight:600}
-.seg input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
-.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
-.check{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--ink)}
-.check input{width:auto;margin:0}
-.result{position:sticky;top:16px}
-.tier{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:650}
-.tier.t0{background:var(--okbg);color:var(--ok)}
-.tier.tx{background:var(--warnbg);color:var(--warn)}
-.big{font-size:2.5rem;font-weight:750;line-height:1.1;margin-top:8px}
-.sub{color:var(--muted);font-size:.92rem}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}
-.kpi b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
-.kpi span{font-size:.82rem;color:var(--muted)}
-.note{border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
-.note.up{background:var(--acc2);color:#1e3a8a}
-.note.down{background:var(--okbg);color:var(--ok)}
-.ladder{margin-top:16px}
-.ladder table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-th{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-tr.me td{background:var(--acc2);font-weight:650}
-article{max-width:780px;margin:40px auto 0}
-article h2{font-size:1.4rem;margin-top:36px}
-article h3{font-size:1.05rem;margin-bottom:4px}
-.cta{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px;margin-top:16px}
-.cta a{font-weight:650;color:var(--acc)}
-footer{color:var(--muted);font-size:.85rem;padding:40px 20px;border-top:1px solid var(--line);margin-top:48px}
-footer a{color:var(--muted)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#0e0e0e,#f6eee9);--muted:light-dark(#5c5651,#b6aaa2);--line:light-dark(#e6e1dd,#33261f);--red:#ff4a1c;--red2:light-dark(#ffd9cc,#4a1c10);--soft:light-dark(#f6f2ef,#1c1512);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:1.35rem}
+nav b i{font-style:normal;color:var(--red)}
+nav span{color:var(--muted);font-size:.9rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:stretch;padding-bottom:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.kicker{font-weight:600;color:var(--red);margin:0 0 10px}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:0 0 6px}
+h1 .num{color:var(--red)}
+.lede{color:var(--muted);margin:0 0 26px;max-width:34em}
+form{display:grid;gap:16px;padding-bottom:clamp(28px,4vw,64px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;text-align:center;padding:11px;font-weight:700;font-size:1.05rem}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:-5px}
+.f{display:grid;align-content:start;gap:6px;font-weight:600;font-size:.95rem}
+.f small{font-weight:400;color:var(--muted);font-size:.85rem}
+input[type=text],select{width:100%;font:inherit;font-size:1.15rem;font-weight:600;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:10px 2px;border-radius:0;appearance:none}
+select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 8px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 2px center/7px 7px no-repeat;padding-right:24px;font-size:1rem}
+select option{background:var(--bg);color:var(--ink)}
+input[type=text]:focus,select:focus{outline:none;border-bottom-color:var(--red)}
+.money{position:relative}.money::before{content:"$";position:absolute;left:0;bottom:12px;font-size:1.15rem;font-weight:600;color:var(--muted)}.money input{padding-left:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+
+/* staircase */
+.stairs{position:relative;margin-right:calc(-1*max(5vw,16px));min-height:440px;display:flex;flex-direction:column}
+.plot{position:relative;flex:1;min-height:360px}
+.step{position:absolute;bottom:0;background:var(--red);transition:height .35s,background .2s}
+.step.off{background:var(--red2)}
+.step b{position:absolute;top:14px;left:10px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(1rem,1.8vw,1.5rem);color:var(--on);line-height:1}
+.step.off b{color:light-dark(#b8341a,#ffb39c)}
+.step small{display:block;font:600 .72rem/1.2 "Instrument Sans",sans-serif;opacity:.85;margin-top:3px}
+.axis{position:relative;height:56px;border-top:2px solid var(--ink)}
+.axis span{position:absolute;top:8px;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.axis span:first-child{transform:none}
+.you{position:absolute;height:44px;width:0;border-left:3px solid var(--ink);transition:left .35s,bottom .35s;z-index:2}
+.you::after{content:"";position:absolute;bottom:-7px;left:-8.5px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--red)}
+.you i{position:absolute;top:-30px;left:0;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:700 .85rem/1 "Instrument Sans",sans-serif;font-style:normal;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.you.edge i{transform:translateX(-90%)}
+.yl{position:absolute;left:0;top:0;font-size:.85rem;color:var(--muted);font-weight:600}
+@media(max-width:600px){.step b{left:5px;font-size:.92rem}.step small{font-size:.66rem}}
+@media(max-width:900px){.stairs{margin-left:calc(-1*max(5vw,16px));min-height:340px}.plot{min-height:280px}.yl{left:max(5vw,16px)}}
+
+/* results */
+.res{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .num{display:block;font-size:clamp(2rem,4.4vw,3.4rem)}
+.kpi span{font-size:.92rem;opacity:.75}
+.kpi.hot .num{color:var(--red)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+@media(max-width:800px){.notes{grid-template-columns:1fr}}
+.notes p{margin:0;font-size:1.05rem;max-width:36em}
+.notes strong{color:var(--red)}
+
+/* article */
+.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;background:var(--red);color:#fff}
+.cta p{margin:0;font-size:1.15rem;max-width:40em}
+.cta a{background:#0e0e0e;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:700;min-height:44px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:900px){article{grid-template-columns:1fr}}
+article section{max-width:62ch}
+h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:0 0 14px}
+h3{font-size:1.08rem;margin:22px 0 4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:.82rem;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right}
+.muted{color:var(--muted);font-size:.9rem}
+ol{padding-left:1.2em}li{margin:4px 0}
+.faq{background:var(--soft)}
+.faq .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(24px,5vw,72px)}
+@media(max-width:800px){.faq .wrap{grid-template-columns:1fr}}
+.faq h2{grid-column:1/-1}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"IRMAA Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates Medicare Part B and Part D income-related monthly adjustment amounts (IRMAA) for 2026 and 2027 from modified adjusted gross income."}
 </script>
 </head>
 <body>
-<header>
-  <h1>IRMAA Calculator 2027 &amp; 2026</h1>
-  <p class="lede">Find your Medicare Part B and Part D income surcharge (IRMAA) using the official CMS brackets — and see exactly how far you are from the next income cliff before a Roth conversion, capital gain or IRA withdrawal.</p>
-</header>
-<main>
-<div class="grid">
-<form class="card" onsubmit="return false" autocomplete="off">
-  <fieldset>
-    <legend>Premium year</legend>
-    <div class="seg" role="radiogroup" aria-label="Premium year">
-      <label><input type="radio" name="yr" value="2027" checked><span>2027</span></label>
-      <label><input type="radio" name="yr" value="2026"><span>2026</span></label>
-    </div>
-    <p class="sub" id="yrnote" style="margin:8px 0 0"></p>
-  </fieldset>
-  <fieldset>
-    <legend>Tax filing status</legend>
-    <select id="fs">
-      <option value="single">Single, head of household or qualifying surviving spouse</option>
-      <option value="mfj">Married filing jointly</option>
-      <option value="mfs">Married filing separately (lived with spouse)</option>
-      <option value="single_apart">Married filing separately (lived apart all year)</option>
-    </select>
-    <label class="check" id="bothwrap"><input type="checkbox" id="both" checked> Both spouses are on Medicare</label>
-  </fieldset>
-  <fieldset>
-    <legend>Income (MAGI)</legend>
-    <div class="row">
-      <label><span id="agilbl">Adjusted gross income</span><input id="agi" type="text" inputmode="decimal" value="150,000"></label>
-      <label>Tax-exempt interest<input id="tei" type="text" inputmode="decimal" value="0"></label>
-    </div>
-    <p class="sub" style="margin:8px 0 0">AGI is Form 1040 line 11; tax-exempt interest is line 2a. MAGI for IRMAA = the two added together.</p>
-  </fieldset>
-  <fieldset>
-    <legend>Planning (optional)</legend>
-    <label>Extra income you're considering (Roth conversion, capital gain, IRA withdrawal)<input id="extra" type="text" inputmode="decimal" value="0"></label>
-  </fieldset>
-</form>
+<nav><b>IRMAA<i>.</i>calc</b><span>Official CMS figures · checked Dec 18, 2026</span></nav>
 
-<aside class="card result" aria-live="polite">
-  <span class="tier" id="tier"></span>
-  <div class="big" id="annual">$0</div>
-  <div class="sub" id="annualsub"></div>
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="kicker">IRMAA calculator · Medicare 2027 &amp; 2026</p>
+    <h1 id="headline">Your Medicare surcharge: <span class="num" id="annual">$0</span> a year</h1>
+    <p class="lede" id="annualsub">Enter your income to see your Part B and Part D income surcharge.</p>
+    <form onsubmit="return false" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Premium year">
+        <label><input type="radio" name="yr" id="y27" value="2027" checked><span>2027 premiums</span></label>
+        <label><input type="radio" name="yr" id="y26" value="2026"><span>2026 premiums</span></label>
+      </div>
+      <label class="f">Tax filing status
+        <select id="fs">
+          <option value="single">Single, head of household or surviving spouse</option>
+          <option value="mfj">Married filing jointly</option>
+          <option value="mfs">Married filing separately (lived with spouse)</option>
+          <option value="single_apart">Married filing separately (lived apart all year)</option>
+        </select>
+      </label>
+      <label class="check" id="bothwrap"><input type="checkbox" id="both" checked> Both spouses are on Medicare</label>
+      <div class="two">
+        <label class="f"><span id="agilbl">Adjusted gross income</span><span class="money"><input id="agi" type="text" inputmode="decimal" value="150,000"></span><small id="yrnote">From your 2025 tax return (Form 1040, line 11)</small></label>
+        <label class="f">Tax-exempt interest<span class="money"><input id="tei" type="text" inputmode="decimal" value="0"></span><small>Form 1040, line 2a</small></label>
+      </div>
+      <label class="f">Extra income you're considering<span class="money"><input id="extra" type="text" inputmode="decimal" value="0"></span><small>A Roth conversion, capital gain or IRA withdrawal — see if it tips you into the next bracket</small></label>
+    </form>
+  </div>
+  <div class="stairs" aria-label="Monthly premium per person by income bracket">
+    <div class="yl">Part B + D per person, per month</div>
+    <div class="plot" id="plot"></div>
+    <div class="axis" id="axis"></div>
+  </div>
+</div></header>
+
+<section class="band res" aria-live="polite"><div class="wrap">
   <div class="kpis">
-    <div class="kpi"><b id="pb">$0</b><span>Part B premium / month (per person)</span></div>
-    <div class="kpi"><b id="pd">$0</b><span>Part D surcharge / month (per person, on top of plan)</span></div>
-    <div class="kpi"><b id="magi">$0</b><span>your MAGI</span></div>
-    <div class="kpi"><b id="head">$0</b><span>headroom before next bracket</span></div>
+    <div class="kpi hot"><b class="num" id="pb">$0</b><span>Part B premium a month, per person</span></div>
+    <div class="kpi hot"><b class="num" id="pd">$0</b><span>Part D surcharge a month, on top of your plan</span></div>
+    <div class="kpi"><b class="num" id="magi">$0</b><span>your MAGI (AGI + tax-exempt interest + extra)</span></div>
+    <div class="kpi"><b class="num" id="head">$0</b><span>headroom before the next bracket</span></div>
   </div>
-  <div class="note up" id="upnote"></div>
-  <div class="note down" id="downnote"></div>
-  <div class="ladder">
-    <table>
-      <thead><tr><th>MAGI</th><th>Part B / mo</th><th>Part D add-on</th></tr></thead>
-      <tbody id="ladder"></tbody>
-    </table>
+  <div class="notes">
+    <p id="upnote"></p>
+    <p id="downnote"></p>
   </div>
-</aside>
-</div>
+</div></section>
 
-<article>
-  <div class="cta"><strong>Planning a Roth conversion or big sale?</strong> A fee-only fiduciary can map conversions across years to stay under each IRMAA cliff. <a href="#" rel="sponsored nofollow">Find a fiduciary retirement planner →</a></div>
+<section class="band cta"><p><strong>Planning a Roth conversion or a big sale?</strong> A fee-only fiduciary can spread it across years to stay under each IRMAA cliff.</p><a href="#" rel="sponsored nofollow">Find a fiduciary planner</a></section>
 
-  <h2>2027 IRMAA brackets</h2>
-  <p>Based on your <strong>2025</strong> tax return. Standard Part B premium: <strong>$209.40</strong> a month; Part B deductible $292. Released by CMS on November 17, 2026.</p>
-  <table>
-    <thead><tr><th>Single</th><th>Married filing jointly</th><th>Part B / month</th><th>Part D add-on</th></tr></thead>
-    <tbody>
-      <tr><td>$112,000 or less</td><td>$224,000 or less</td><td>$209.40</td><td>$0.00</td></tr>
-      <tr><td>$112,001 – $141,000</td><td>$224,001 – $282,000</td><td>$293.10</td><td>$15.40</td></tr>
-      <tr><td>$141,001 – $177,000</td><td>$282,001 – $354,000</td><td>$418.80</td><td>$39.70</td></tr>
-      <tr><td>$177,001 – $212,000</td><td>$354,001 – $424,000</td><td>$544.40</td><td>$64.00</td></tr>
-      <tr><td>$212,001 – $499,999</td><td>$424,001 – $749,999</td><td>$670.00</td><td>$88.30</td></tr>
-      <tr><td>$500,000 or more</td><td>$750,000 or more</td><td>$711.80</td><td>$96.40</td></tr>
-    </tbody>
-  </table>
-  <p class="sub">Married filing separately and lived with your spouse: $112,000 or less pays $209.40; $112,001–$387,999 pays $670.00 (+$88.30 Part D); $388,000 or more pays $711.80 (+$96.40). Source: <a href="https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles" rel="nofollow">CMS 2027 fact sheet</a>.</p>
+<main class="band"><div class="wrap"><article>
+  <section>
+    <h2>2027 brackets</h2>
+    <p>Set by your <strong>2025</strong> tax return. Standard Part B premium <strong>$209.40</strong> a month; deductible $292. Released by CMS on November 17, 2026.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Single</th><th>Joint</th><th class="r">Part B</th><th class="r">Part D</th></tr></thead>
+      <tbody>
+        <tr><td>≤ $112,000</td><td>≤ $224,000</td><td class="r">$209.40</td><td class="r">$0.00</td></tr>
+        <tr><td>$112,001–141,000</td><td>$224,001–282,000</td><td class="r">$293.10</td><td class="r">$15.40</td></tr>
+        <tr><td>$141,001–177,000</td><td>$282,001–354,000</td><td class="r">$418.80</td><td class="r">$39.70</td></tr>
+        <tr><td>$177,001–212,000</td><td>$354,001–424,000</td><td class="r">$544.40</td><td class="r">$64.00</td></tr>
+        <tr><td>$212,001–499,999</td><td>$424,001–749,999</td><td class="r">$670.00</td><td class="r">$88.30</td></tr>
+        <tr><td>≥ $500,000</td><td>≥ $750,000</td><td class="r">$711.80</td><td class="r">$96.40</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Married filing separately, lived with spouse: ≤ $112,000 pays $209.40; $112,001–387,999 pays $670.00 (+$88.30 Part D); ≥ $388,000 pays $711.80 (+$96.40). Source: <a href="https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles" rel="nofollow">CMS 2027 fact sheet</a>.</p>
+  </section>
+  <section>
+    <h2>2026 brackets</h2>
+    <p>Set by your <strong>2024</strong> tax return. Standard Part B premium <strong>$202.90</strong> a month; deductible $283.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Single</th><th>Joint</th><th class="r">Part B</th><th class="r">Part D</th></tr></thead>
+      <tbody>
+        <tr><td>≤ $109,000</td><td>≤ $218,000</td><td class="r">$202.90</td><td class="r">$0.00</td></tr>
+        <tr><td>$109,001–137,000</td><td>$218,001–274,000</td><td class="r">$284.10</td><td class="r">$14.50</td></tr>
+        <tr><td>$137,001–171,000</td><td>$274,001–342,000</td><td class="r">$405.80</td><td class="r">$37.50</td></tr>
+        <tr><td>$171,001–205,000</td><td>$342,001–410,000</td><td class="r">$527.50</td><td class="r">$60.40</td></tr>
+        <tr><td>$205,001–499,999</td><td>$410,001–749,999</td><td class="r">$649.20</td><td class="r">$83.30</td></tr>
+        <tr><td>≥ $500,000</td><td>≥ $750,000</td><td class="r">$689.90</td><td class="r">$91.00</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Married filing separately, lived with spouse: ≤ $109,000 pays $202.90; $109,001–390,999 pays $649.20 (+$83.30); ≥ $391,000 pays $689.90 (+$91.00). Source: <a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles" rel="nofollow">CMS 2026 fact sheet</a>.</p>
+  </section>
+  <section>
+    <h2>How IRMAA works</h2>
+    <h3>A two-year lookback</h3>
+    <p>Social Security uses the most recent return the IRS sends it — normally from two years earlier. 2027 premiums use 2025 income; your 2026 income sets 2028 premiums.</p>
+    <h3>A cliff, not a slope</h3>
+    <p>One dollar over a threshold puts you in the higher bracket for the whole year. For a couple both on Medicare, crossing the first 2027 threshold costs about $2,380 a year.</p>
+    <h3>Each person pays</h3>
+    <p>If you file jointly and both of you are on Medicare, each of you pays the surcharge.</p>
+    <h3>What counts as MAGI</h3>
+    <p>Adjusted gross income plus tax-exempt interest. Traditional IRA withdrawals, Roth conversions, capital gains and taxable Social Security count; Roth IRA withdrawals and qualified HSA withdrawals don't.</p>
+  </section>
+  <section>
+    <h2>Appeal with Form SSA-44</h2>
+    <p>If your income fell because of a life-changing event, ask Social Security to use a more recent year. Qualifying events:</p>
+    <ol>
+      <li>Death of your spouse</li>
+      <li>Marriage</li>
+      <li>Divorce or annulment</li>
+      <li>Work reduction</li>
+      <li>Work stoppage, including retirement</li>
+      <li>Loss of income-producing property</li>
+      <li>Loss of employer pension income</li>
+      <li>Receipt of an employer settlement payment</li>
+    </ol>
+    <p class="muted">Source: <a href="https://secure.ssa.gov/poms.nsf/lnx/0601120001" rel="nofollow">SSA POMS HI 01120.001</a>.</p>
+  </section>
+</article></div></main>
 
-  <h2>2026 IRMAA brackets</h2>
-  <p>Based on your <strong>2024</strong> tax return. Standard Part B premium: <strong>$202.90</strong> a month; deductible $283.</p>
-  <table>
-    <thead><tr><th>Single</th><th>Married filing jointly</th><th>Part B / month</th><th>Part D add-on</th></tr></thead>
-    <tbody>
-      <tr><td>$109,000 or less</td><td>$218,000 or less</td><td>$202.90</td><td>$0.00</td></tr>
-      <tr><td>$109,001 – $137,000</td><td>$218,001 – $274,000</td><td>$284.10</td><td>$14.50</td></tr>
-      <tr><td>$137,001 – $171,000</td><td>$274,001 – $342,000</td><td>$405.80</td><td>$37.50</td></tr>
-      <tr><td>$171,001 – $205,000</td><td>$342,001 – $410,000</td><td>$527.50</td><td>$60.40</td></tr>
-      <tr><td>$205,001 – $499,999</td><td>$410,001 – $749,999</td><td>$649.20</td><td>$83.30</td></tr>
-      <tr><td>$500,000 or more</td><td>$750,000 or more</td><td>$689.90</td><td>$91.00</td></tr>
-    </tbody>
-  </table>
-  <p class="sub">Married filing separately and lived with your spouse: $109,000 or less pays $202.90; $109,001–$390,999 pays $649.20 (+$83.30); $391,000 or more pays $689.90 (+$91.00). Source: <a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles" rel="nofollow">CMS 2026 fact sheet</a>.</p>
+<section class="band faq"><div class="wrap">
+  <h2>Questions people ask</h2>
+  <div><h3>What are the IRMAA brackets for 2027?</h3><p>Single: $112,000, $141,000, $177,000, $212,000 and $500,000. Joint: $224,000, $282,000, $354,000, $424,000 and $750,000. They use 2025 MAGI.</p></div>
+  <div><h3>What income year is used for 2027 IRMAA?</h3><p>Your 2025 tax return. If it isn't available, Social Security may use 2024 and adjust later.</p></div>
+  <div><h3>How much is IRMAA in 2027?</h3><p>The Part B surcharge is $83.70 to $502.40 a month per person on top of the $209.40 standard premium; the Part D surcharge is $15.40 to $96.40 a month.</p></div>
+  <div><h3>How can I lower IRMAA?</h3><p>Spread Roth conversions over several years, give from an IRA with qualified charitable distributions, harvest capital losses, or draw from Roth or HSA accounts. After retirement or another life-changing event, file Form SSA-44.</p></div>
+</div></section>
 
-  <h2>How IRMAA works</h2>
-  <p><strong>Two-year lookback.</strong> Social Security uses the most recent tax return the IRS gives it — normally from two years before. 2027 premiums are set by your 2025 income; your 2026 income will set 2028 premiums.</p>
-  <p><strong>It's a cliff, not a slope.</strong> Going $1 over a threshold puts you in the higher bracket for the whole year. For a married couple both on Medicare, crossing from the first to the second 2027 bracket costs about $2,380 a year. That's why the "headroom" figure above matters before a Roth conversion.</p>
-  <p><strong>Each person pays separately.</strong> If you file jointly and both of you are on Medicare, each of you pays the surcharge — the household cost doubles.</p>
-  <p><strong>MAGI for IRMAA</strong> is your adjusted gross income plus tax-exempt interest (for example municipal bond interest). Roth IRA withdrawals and HSA withdrawals for medical costs are not included; traditional IRA withdrawals, Roth conversions, capital gains and the taxable part of Social Security are.</p>
-
-  <h2>Can you appeal IRMAA? Form SSA-44</h2>
-  <p>If your income dropped because of a life-changing event, you can ask Social Security to use a more recent year's income with Form SSA-44. Qualifying events are:</p>
-  <ol>
-    <li>Death of your spouse</li>
-    <li>Marriage</li>
-    <li>Divorce or annulment</li>
-    <li>Work reduction</li>
-    <li>Work stoppage (including retirement)</li>
-    <li>Loss of income-producing property</li>
-    <li>Loss of employer pension income</li>
-    <li>Receipt of an employer settlement payment</li>
-  </ol>
-  <p>Retiring counts as a work stoppage — a common reason a first-year retiree's IRMAA can be reduced. Source: <a href="https://secure.ssa.gov/poms.nsf/lnx/0601120001" rel="nofollow">SSA POMS HI 01120.001</a>.</p>
-
-  <h2>Frequently asked questions</h2>
-  <h3>What are the IRMAA brackets for 2027?</h3>
-  <p>For single filers: $112,000, $141,000, $177,000, $212,000 and $500,000. For joint filers: $224,000, $282,000, $354,000, $424,000 and $750,000. They are based on 2025 MAGI.</p>
-  <h3>What income year is used for 2027 IRMAA?</h3>
-  <p>Your 2025 tax return. If that isn't available, Social Security may use 2024 and adjust later.</p>
-  <h3>How much is IRMAA in 2027?</h3>
-  <p>The Part B surcharge ranges from $83.70 to $502.40 a month per person on top of the $209.40 standard premium, and the Part D surcharge from $15.40 to $96.40 a month.</p>
-  <h3>How can I lower IRMAA?</h3>
-  <p>Keep MAGI below the next threshold by spreading Roth conversions over several years, using qualified charitable distributions from an IRA (which are excluded from AGI), harvesting capital losses, or drawing from Roth or HSA accounts. If income fell because of retirement or another life-changing event, file Form SSA-44.</p>
-</article>
-</main>
-<footer>
-  <p>Estimates for information only — not tax, legal or financial advice. Social Security determines your actual IRMAA. Figures from CMS and SSA; checked December 18, 2026.</p>
-  <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p>
-  <p>© 2026 IRMAA Calculator</p>
-</footer>
+<footer class="band"><div class="wrap">
+  <p>Estimates for information only — not tax, legal or financial advice. Social Security determines your actual IRMAA. Figures from CMS and SSA.</p>
+  <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · © 2026 IRMAA Calculator</p>
+</div></footer>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What are the IRMAA brackets for 2027?","acceptedAnswer":{"@type":"Answer","text":"For single filers: $112,000, $141,000, $177,000, $212,000 and $500,000. For joint filers: $224,000, $282,000, $354,000, $424,000 and $750,000. They are based on 2025 MAGI."}},
-{"@type":"Question","name":"What income year is used for 2027 IRMAA?","acceptedAnswer":{"@type":"Answer","text":"Your 2025 tax return. If that isn't available, Social Security may use 2024 and adjust later."}},
-{"@type":"Question","name":"How much is IRMAA in 2027?","acceptedAnswer":{"@type":"Answer","text":"The Part B surcharge ranges from $83.70 to $502.40 a month per person on top of the $209.40 standard premium, and the Part D surcharge from $15.40 to $96.40 a month."}},
-{"@type":"Question","name":"How can I lower IRMAA?","acceptedAnswer":{"@type":"Answer","text":"Keep MAGI below the next threshold by spreading Roth conversions over several years, using qualified charitable distributions, harvesting capital losses, or drawing from Roth or HSA accounts. If income fell because of a life-changing event, file Form SSA-44."}}
+{"@type":"Question","name":"What are the IRMAA brackets for 2027?","acceptedAnswer":{"@type":"Answer","text":"Single: $112,000, $141,000, $177,000, $212,000 and $500,000. Joint: $224,000, $282,000, $354,000, $424,000 and $750,000. They use 2025 MAGI."}},
+{"@type":"Question","name":"What income year is used for 2027 IRMAA?","acceptedAnswer":{"@type":"Answer","text":"Your 2025 tax return. If it isn't available, Social Security may use 2024 and adjust later."}},
+{"@type":"Question","name":"How much is IRMAA in 2027?","acceptedAnswer":{"@type":"Answer","text":"The Part B surcharge is $83.70 to $502.40 a month per person on top of the $209.40 standard premium; the Part D surcharge is $15.40 to $96.40 a month."}},
+{"@type":"Question","name":"How can I lower IRMAA?","acceptedAnswer":{"@type":"Answer","text":"Spread Roth conversions over several years, use qualified charitable distributions, harvest capital losses, or draw from Roth or HSA accounts. After a life-changing event, file Form SSA-44."}}
 ]}
 </script>
 <script>
-// Official CMS figures. Each tier: [upper MAGI bound (inclusive), Part B total, Part D add-on]. Tier applies when MAGI > previous bound.
+{
+// Official CMS figures. Each tier: [upper MAGI bound (inclusive), Part B total, Part D add-on]. A tier applies when MAGI > previous bound.
 const T={
  2027:{std:209.40,tax:2025,
   single:[[112000,209.40,0],[141000,293.10,15.40],[177000,418.80,39.70],[212000,544.40,64.00],[499999,670.00,88.30],[Infinity,711.80,96.40]],
@@ -219,47 +261,59 @@ const T={
 const $=i=>document.getElementById(i);
 const num=i=>Math.max(0,parseFloat(String($(i).value).replace(/[^0-9.]/g,""))||0);
 const usd=(x,d=0)=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const short=x=>x>=1e6?"$"+(x/1e6).toFixed(x%1e6?2:0)+"M":"$"+Math.round(x/1000)+"k";
 const yr=()=>document.querySelector('input[name=yr]:checked').value;
 
+function stairs(tiers,idx,magi){
+  const n=tiers.length,w=100/n,top=tiers[n-1][1]+tiers[n-1][2];
+  $("plot").innerHTML=tiers.map((t,i)=>{
+    const tot=t[1]+t[2],h=22+78*(tot/top);
+    return `<div class="step${i===idx?"":" off"}" style="left:${i*w}%;width:calc(${w}% - 3px);height:${h}%"><b>${usd(tot,2)}<small>${i===0?"standard":"bracket "+i}</small></b></div>`;
+  }).join("")+`<div class="you" id="you"><i id="youlbl"></i></div>`;
+  $("axis").innerHTML=`<span style="left:0">$0</span>`+tiers.slice(0,-1).map((t,i)=>`<span style="left:${(i+1)*w}%">${short(t[0]+(t[0]%1000===999?1:0))}</span>`).join("");
+  // marker: position inside its tier, by income
+  const lo=idx===0?0:tiers[idx-1][0],hi=isFinite(tiers[idx][0])?tiers[idx][0]:lo*1.5;
+  const frac=Math.min(.92,Math.max(.08,(magi-lo)/Math.max(1,hi-lo)));
+  const x=(idx+frac)*w,tot=tiers[idx][1]+tiers[idx][2];
+  const you=$("you");you.style.left=x+"%";you.style.bottom=(22+78*(tot/top))+"%";
+  you.classList.toggle("edge",x>80);
+  $("youlbl").textContent="You · "+short(magi);
+}
+
 function calc(){
-  const Y=T[yr()], fsv=$("fs").value, key=fsv==="single_apart"?"single":fsv;
-  const tiers=Y[key];
+  const Y=T[yr()],fsv=$("fs").value,key=fsv==="single_apart"?"single":fsv,tiers=Y[key];
   $("bothwrap").style.display=fsv==="mfj"?"flex":"none";
   const people=fsv==="mfj"&&$("both").checked?2:1;
   $("agilbl").textContent=fsv==="mfj"?"Joint adjusted gross income":"Adjusted gross income";
-  $("yrnote").textContent=`${yr()} premiums are based on your ${Y.tax} tax return.`;
+  $("yrnote").textContent=`From your ${Y.tax} tax return (Form 1040, line 11)`;
   const magi=num("agi")+num("tei")+num("extra");
   const idx=tiers.findIndex(t=>magi<=t[0]);
   const [ub,pb,pd]=tiers[idx];
-  const surMonth=(pb-Y.std)+pd, surYear=surMonth*12*people;
-  $("tier").className="tier "+(idx===0?"t0":"tx");
-  $("tier").textContent=idx===0?"No IRMAA":`IRMAA bracket ${idx} of ${tiers.length-1}`;
+  const surMonth=(pb-Y.std)+pd,surYear=surMonth*12*people;
   $("annual").textContent=usd(surYear);
-  $("annualsub").textContent=idx===0?`No surcharge in ${yr()}: you pay the standard ${usd(Y.std,2)} Part B premium.`:
-    `extra per year in ${yr()}${people===2?" for both of you":""} — ${usd(surMonth,2)} a month per person above the standard premium`;
+  $("headline").firstChild.textContent=idx===0?`No IRMAA in ${yr()}: `:`Your ${yr()} Medicare surcharge: `;
+  $("annual").nextSibling.textContent=idx===0?"":" a year";
+  if(idx===0)$("annual").textContent="$0";
+  $("annualsub").textContent=idx===0?`You pay the standard ${usd(Y.std,2)} Part B premium and no Part D surcharge.`:
+    `${usd(surMonth,2)} a month per person above the standard premium${people===2?", for both of you":""} — bracket ${idx} of ${tiers.length-1}.`;
   $("pb").textContent=usd(pb,2);$("pd").textContent=usd(pd,2);$("magi").textContent=usd(magi);
   if(isFinite(ub)){
-    const head=ub-magi, [,npb,npd]=tiers[idx+1];
-    const jump=((npb-pb)+(npd-pd))*12*people;
+    const head=ub-magi,[,npb,npd]=tiers[idx+1],jump=((npb-pb)+(npd-pd))*12*people;
     $("head").textContent=usd(head);
-    $("upnote").style.display="block";
-    $("upnote").innerHTML=`You can add up to <strong>${usd(head)}</strong> more income and stay in this bracket. One dollar more raises your premiums by <strong>${usd(jump)}</strong> a year.`;
-  } else {$("head").textContent="—";$("upnote").style.display="none";}
+    $("upnote").innerHTML=`You can add <strong>${usd(head)}</strong> more income and stay in this bracket. One dollar more costs <strong>${usd(jump)}</strong> a year.`;
+  } else {$("head").textContent="—";$("upnote").textContent="You're in the top bracket: more income doesn't raise your premium further.";}
   if(idx>0){
-    const prev=tiers[idx-1][0], cut=magi-prev, [,ppb,ppd]=tiers[idx-1];
-    const save=((pb-ppb)+(pd-ppd))*12*people;
-    $("downnote").style.display="block";
-    $("downnote").innerHTML=`Reducing MAGI by <strong>${usd(cut)}</strong> (to ${usd(prev)}) would save <strong>${usd(save)}</strong> a year. Retired or had a life-changing event? You may qualify for a reduction with Form SSA-44.`;
-  } else $("downnote").style.display="none";
-  let lo=0;
-  $("ladder").innerHTML=tiers.map((t,i)=>{const r=i===0?`${usd(t[0])} or less`:isFinite(t[0])?`${usd(lo+1)} – ${usd(t[0])}`:`${usd(lo+1)} or more`;lo=t[0];
-    return `<tr class="${i===idx?"me":""}"><td>${r}</td><td>${usd(t[1],2)}</td><td>${usd(t[2],2)}</td></tr>`}).join("");
+    const prev=tiers[idx-1][0],[,ppb,ppd]=tiers[idx-1],save=((pb-ppb)+(pd-ppd))*12*people;
+    $("downnote").innerHTML=`Cutting MAGI by <strong>${usd(magi-prev)}</strong> to ${usd(prev)} would save <strong>${usd(save)}</strong> a year. Retired, or had a life-changing event? Form SSA-44 may lower it.`;
+  } else $("downnote").textContent=`You're in the lowest bracket. Keep MAGI at or under ${usd(ub)} to stay here.`;
+  stairs(tiers,idx,magi);
 }
-function fmt(e){const el=e.target;const v=String(el.value).replace(/[^0-9.]/g,"");if(v==="")return;const [a,b]=v.split(".");el.value=Number(a).toLocaleString("en-US")+(b!==undefined?"."+b:"");}
+function fmt(e){const el=e.target,v=String(el.value).replace(/[^0-9.]/g,"");if(v==="")return;const [a,b]=v.split(".");el.value=Number(a).toLocaleString("en-US")+(b!==undefined?"."+b:"");}
 ["agi","tei","extra"].forEach(i=>{$(i).addEventListener("input",calc);$(i).addEventListener("blur",e=>{fmt(e);calc()});});
 ["fs","both"].forEach(i=>$(i).addEventListener("change",calc));
 document.querySelectorAll('input[name=yr]').forEach(r=>r.addEventListener("change",calc));
 calc();
+}
 </script>
 <script src="ads.js" defer></script>
 </body>
